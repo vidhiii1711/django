@@ -46,6 +46,8 @@ Minor features
 :mod:`django.contrib.admin`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+* The new :func:`django.shortcuts.make_toast` function returns ``'toast'``.
+
 * Added a CSS class to the column headers of
   :class:`~django.contrib.admin.TabularInline`.
 
