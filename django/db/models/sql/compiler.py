@@ -12,7 +12,6 @@ from django.db.models.fields import AutoField, composite
 from django.db.models.functions import Cast, Random
 from django.db.models.lookups import Lookup
 from django.db.models.query_utils import select_related_descend
-from psycopg import errors as psycopg_errors
 from django.db.models.sql.constants import (
     CURSOR,
     GET_ITERATOR_CHUNK_SIZE,
@@ -27,7 +26,6 @@ from django.db.transaction import TransactionManagementError
 from django.utils.functional import cached_property
 from django.utils.hashable import make_hashable
 from django.utils.regex_helper import _lazy_re_compile
-
 
 class PositionRef(Ref):
     def __init__(self, ordinal, refs, source):
@@ -2256,6 +2254,8 @@ class SQLAggregateCompiler(SQLCompiler):
             elide_empty=self.elide_empty,
         ).as_sql(with_col_aliases=True)
         sql = "SELECT %s FROM (%s) subquery" % (sql, inner_query_sql)
+
+
         params += inner_query_params
         return sql, params
 
@@ -2274,3 +2274,4 @@ def cursor_iter(cursor, sentinel, col_count, itersize):
             # Ignore error if cursor already invalid (e.g., after rollback)
             if "InvalidCursorName" not in str(e):
                 raise
+            

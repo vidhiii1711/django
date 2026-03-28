@@ -2,9 +2,6 @@ import sys
 import threading
 import time
 from unittest import skipIf, skipUnless
-from django.db import transaction, connection
-from django.test import TestCase
-from django.db import models
 from django.contrib.auth.models import User
 from django.db import (
     DatabaseError,
@@ -590,10 +587,12 @@ class DurableTransactionTests(DurableTestsBase, TransactionTestCase):
 class DurableTests(DurableTestsBase, TestCase):
     pass
 
+
 class CursorIteratorBugTest(TestCase):
     def test_iterator_interrupted_does_not_break_transaction(self):
         User.objects.create(username="test1")
         User.objects.create(username="bad")
+
 
         try:
             with transaction.atomic():
@@ -605,3 +604,4 @@ class CursorIteratorBugTest(TestCase):
             User.objects.create(username="after")
 
         self.assertTrue(User.objects.filter(username="after").exists())
+
